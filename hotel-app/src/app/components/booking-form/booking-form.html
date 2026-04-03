@@ -1,0 +1,116 @@
+<div class="container mt-4">
+  <h2>Booking Form</h2>
+  <form #bookingForm="ngForm" (ngSubmit)="onSubmit(bookingForm)" novalidate>
+
+    <!-- Guest Name -->
+    <div class="mb-3">
+      <label>Guest Name</label>
+      <input type="text" name="guestName" class="form-control"
+             [(ngModel)]="booking.guestName" #guestName="ngModel"
+             required minlength="3"
+             [ngClass]="{'is-invalid': guestName.touched && guestName.invalid,
+                         'is-valid': guestName.touched && guestName.valid}">
+      <div *ngIf="guestName.touched && guestName.invalid" class="text-danger mt-1">
+        <small *ngIf="guestName.errors?.['required']">Name is required</small>
+        <small *ngIf="guestName.errors?.['minlength']">Min 3 characters</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control"
+             [(ngModel)]="booking.email" #email="ngModel"
+             required email
+             [ngClass]="{'is-invalid': email.touched && email.invalid,
+                         'is-valid': email.touched && email.valid}">
+      <div *ngIf="email.touched && email.invalid" class="text-danger mt-1">
+        <small *ngIf="email.errors?.['required']">Email is required</small>
+        <small *ngIf="email.errors?.['email']">Invalid email</small>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" name="phone" class="form-control"
+             [(ngModel)]="booking.phone" #phone="ngModel"
+             required pattern="01[0-9]{9}"
+             [ngClass]="{'is-invalid': phone.touched && phone.invalid,
+                         'is-valid': phone.touched && phone.valid}">
+      <div *ngIf="phone.touched && phone.invalid" class="text-danger mt-1">
+        <small *ngIf="phone.errors?.['required']">Phone is required</small>
+        <small *ngIf="phone.errors?.['pattern']">Invalid Egyptian phone</small>
+      </div>
+    </div>
+
+    <!-- Room Number -->
+    <div class="mb-3">
+      <label>Room Number</label>
+      <input type="number" name="roomNumber" class="form-control"
+             [(ngModel)]="booking.roomNumber" #roomNumber="ngModel"
+             required
+             [ngClass]="{'is-invalid': roomNumber.touched && roomNumber.invalid,
+                         'is-valid': roomNumber.touched && roomNumber.valid}">
+      <div *ngIf="roomNumber.touched && roomNumber.invalid" class="text-danger mt-1">
+        <small>Room Number is required</small>
+      </div>
+    </div>
+
+    <!-- Room Type -->
+    <div class="mb-3">
+      <label>Room Type</label>
+      <select name="roomType" class="form-control"
+              [(ngModel)]="booking.roomType" #roomType="ngModel"
+              required
+              [ngClass]="{'is-invalid': roomType.touched && roomType.invalid,
+                          'is-valid': roomType.touched && roomType.valid}">
+        <option value="" disabled>Select Type</option>
+        <option value="standard">Standard</option>
+        <option value="deluxe">Deluxe</option>
+        <option value="suite">Suite</option>
+      </select>
+      <div *ngIf="roomType.touched && roomType.invalid" class="text-danger mt-1">
+        <small>Room Type is required</small>
+      </div>
+    </div>
+
+    <!-- Check-in Date -->
+    <div class="mb-3">
+      <label>Check-in Date</label>
+      <input type="date" name="checkIn" class="form-control"
+             [(ngModel)]="booking.checkIn" #checkIn="ngModel"
+             required
+             [ngClass]="{'is-invalid': checkIn.touched && checkIn.invalid,
+                         'is-valid': checkIn.touched && checkIn.valid}">
+      <div *ngIf="checkIn.touched && checkIn.invalid" class="text-danger mt-1">
+        <small>Check-in Date is required</small>
+      </div>
+    </div>
+
+    <!-- Number of Nights -->
+    <div class="mb-3">
+      <label>Number of Nights</label>
+      <input type="number" name="nights" class="form-control"
+             [(ngModel)]="booking.nights" #nights="ngModel"
+             required min="1" max="30"
+             [ngClass]="{'is-invalid': nights.touched && nights.invalid,
+                         'is-valid': nights.touched && nights.valid}">
+      <div *ngIf="nights.touched && nights.invalid" class="text-danger mt-1">
+        <small *ngIf="nights.errors?.['required']">Number of nights is required</small>
+        <small *ngIf="nights.errors?.['min']">Minimum 1 night</small>
+        <small *ngIf="nights.errors?.['max']">Maximum 30 nights</small>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <button class="btn btn-primary me-2" type="submit" [disabled]="bookingForm.invalid">Submit</button>
+    <button class="btn btn-secondary" type="button" (click)="onReset(bookingForm)">Reset</button>
+
+  </form>
+
+  <!-- Success Message -->
+  <div *ngIf="submitted" class="alert alert-success mt-3">
+    Booking submitted successfully!
+  </div>
+</div>

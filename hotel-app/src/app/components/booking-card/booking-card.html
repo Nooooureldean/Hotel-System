@@ -1,0 +1,25 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ bookingCard.guestName }}</h5>
+    <p>Room: {{ bookingCard.roomNumber }} ({{ bookingCard.roomType }})</p>
+    <p>Check-in: {{ bookingCard.checkIn }}</p>
+    <p>Nights: {{ bookingCard.nights }}</p>
+    <p>Phone: {{ bookingCard.phone }}</p>
+    <p>Email: {{ bookingCard.email }}</p>
+
+    <!-- Notes input -->
+    <input #notesInput type="text" class="form-control mt-2" placeholder="Add notes">
+
+    <!-- Online seconds counter -->
+    <small class="text-muted">Online for {{ onlineSeconds }}s</small>
+
+    <!-- Details Button -->
+    <div class="mt-3 text-end">
+
+      
+    <button class="btn btn-primary" [routerLink]="['/bookings', bookingCard.id]">
+  Details
+</button>
+    </div>
+  </div>
+</div>

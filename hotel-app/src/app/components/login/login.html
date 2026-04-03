@@ -1,0 +1,25 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <div class="demo-box">
+    <p><strong>Demo Accounts:</strong></p>
+    <p>Admin → admin / admin123</p>
+    <p>Staff → staff / staff123</p>
+  </div>
+
+  <form #loginForm="ngForm" (ngSubmit)="login()">
+    <div>
+      <label>Username</label>
+      <input type="text" name="username" [(ngModel)]="username" required />
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input type="password" name="password" [(ngModel)]="password" required />
+    </div>
+
+    <p style="color:red" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>

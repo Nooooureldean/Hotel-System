@@ -1,0 +1,138 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4 text-primary">Guest Registration</h2>
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+
+      <!-- ================= Personal Info ================= -->
+      <div formGroupName="personalInfo">
+        <h4 class="mb-3 text-secondary">Personal Info</h4>
+
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" formControlName="fullName"
+                 [class.is-invalid]="personalInfo.get('fullName')?.invalid && personalInfo.get('fullName')?.touched">
+          <div class="invalid-feedback">
+            <div *ngIf="personalInfo.get('fullName')?.errors?.['required']">Name is required</div>
+            <div *ngIf="personalInfo.get('fullName')?.errors?.['minlength']">Minimum 3 characters</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">National ID</label>
+          <input type="text" class="form-control" formControlName="nationalId"
+                 [class.is-invalid]="personalInfo.get('nationalId')?.invalid && personalInfo.get('nationalId')?.touched">
+          <div class="invalid-feedback">
+            <div *ngIf="personalInfo.get('nationalId')?.errors?.['required']">Required</div>
+            <div *ngIf="personalInfo.get('nationalId')?.errors?.['invalidNationalId']">Must be 14 digits</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-control" formControlName="dateOfBirth"
+                 [class.is-invalid]="personalInfo.get('dateOfBirth')?.invalid && personalInfo.get('dateOfBirth')?.touched">
+          <div class="invalid-feedback">Date is required</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label d-block">Gender</label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" value="male" formControlName="gender">
+            <label class="form-check-label">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" value="female" formControlName="gender">
+            <label class="form-check-label">Female</label>
+          </div>
+          <div class="text-danger mt-1"
+               *ngIf="personalInfo.get('gender')?.invalid && personalInfo.get('gender')?.touched">
+            Select gender
+          </div>
+        </div>
+
+        <!-- Passwords -->
+        <div formGroupName="credentials">
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" formControlName="password"
+                   [class.is-invalid]="credentials.get('password')?.invalid && credentials.get('password')?.touched">
+            <div class="invalid-feedback" *ngIf="credentials.get('password')?.errors?.['required']">Required</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" formControlName="confirmPassword"
+                   [class.is-invalid]="credentials.invalid && credentials.get('confirmPassword')?.touched">
+            <div class="invalid-feedback" *ngIf="credentials.errors?.['passwordMismatch']">Passwords do not match</div>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- ================= Stay Info ================= -->
+      <div formGroupName="stayInfo">
+        <h4 class="mb-3 text-secondary">Stay Info</h4>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Room Type</label>
+            <select class="form-select" formControlName="roomType"
+                    [class.is-invalid]="stayInfo.get('roomType')?.invalid && stayInfo.get('roomType')?.touched">
+              <option value="">Select Room</option>
+              <option value="single">Single</option>
+              <option value="double">Double</option>
+              <option value="suite">Suite</option>
+            </select>
+            <div class="invalid-feedback">Required</div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check In</label>
+            <input type="date" class="form-control" formControlName="checkIn"
+                   [class.is-invalid]="stayInfo.get('checkIn')?.invalid && stayInfo.get('checkIn')?.touched">
+            <div class="invalid-feedback">Required</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nights</label>
+            <input type="number" class="form-control" formControlName="nights"
+                   [class.is-invalid]="stayInfo.get('nights')?.invalid && stayInfo.get('nights')?.touched">
+            <div class="invalid-feedback">
+              <div *ngIf="stayInfo.get('nights')?.errors?.['required']">Required</div>
+              <div *ngIf="stayInfo.get('nights')?.errors?.['min']">Min 1 night</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Special Requests</label>
+            <textarea class="form-control" formControlName="specialRequests" rows="2"
+                      [class.is-invalid]="stayInfo.get('specialRequests')?.invalid && stayInfo.get('specialRequests')?.touched"></textarea>
+            <div class="invalid-feedback">Max 200 characters</div>
+          </div>
+        </div>
+
+        <!-- Preferences FormArray -->
+        <div class="mb-3">
+          <label class="form-label">Guest Preferences</label>
+          <div formArrayName="preferences">
+            <div *ngFor="let pref of preferences.controls; let i = index" class="d-flex mb-2">
+              <input type="text" class="form-control me-2" [formControlName]="i" placeholder="Enter preference">
+              <button type="button" class="btn btn-danger" (click)="removePreference(i)">×</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary mt-2" (click)="addPreference()">Add Preference</button>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-primary px-5" type="submit" [disabled]="registrationForm.invalid">Submit</button>
+      </div>
+
+    </form>
+  </div>
+</div>

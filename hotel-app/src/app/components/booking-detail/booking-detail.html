@@ -1,0 +1,68 @@
+<div *ngIf="loading" class="text-center mt-3">
+  Loading booking details...
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="bookingCard && !loading">
+
+  <!-- Display Mode -->
+  <div *ngIf="!editMode" class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ bookingCard.guestName }}</h5>
+      <p>Room: {{ bookingCard.roomNumber }} ({{ bookingCard.roomType }})</p>
+      <p>Check-in: {{ bookingCard.checkIn }}</p>
+      <p>Nights: {{ bookingCard.nights }}</p>
+      <p>Phone: {{ bookingCard.phone }}</p>
+      <p>Email: {{ bookingCard.email }}</p>
+      <p>Online for {{ onlineSeconds }}s</p>
+
+      <button class="btn btn-primary me-2" (click)="toggleEdit()">Edit</button>
+      <button class="btn btn-danger me-2" (click)="deleteBooking()">Delete</button>
+      <button class="btn btn-secondary" (click)="back()">Back</button>
+    </div>
+  </div>
+
+  <!-- Edit Mode -->
+  <form *ngIf="editMode" [formGroup]="bookingForm" (ngSubmit)="saveChanges()" class="card p-3 mb-3">
+    <div class="mb-2">
+      <label>Guest Name</label>
+      <input formControlName="guestName" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Email</label>
+      <input formControlName="email" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Phone</label>
+      <input formControlName="phone" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Room Number</label>
+      <input type="number" formControlName="roomNumber" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Room Type</label>
+      <select formControlName="roomType" class="form-control">
+        <option value="">Select Type</option>
+        <option value="standard">Standard</option>
+        <option value="deluxe">Deluxe</option>
+        <option value="suite">Suite</option>
+      </select>
+    </div>
+    <div class="mb-2">
+      <label>Check-in</label>
+      <input type="date" formControlName="checkIn" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Nights</label>
+      <input type="number" formControlName="nights" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success me-2" [disabled]="bookingForm.invalid">Save</button>
+    <button type="button" class="btn btn-secondary" (click)="toggleEdit()">Cancel</button>
+  </form>
+
+</div>

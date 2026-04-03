@@ -1,0 +1,79 @@
+{
+  "bookings": [
+    {
+      "id": "1",
+      "guestName": "Ahmed Ali",
+      "roomNumber": 101,
+      "roomType": "standard",
+      "checkIn": "2026-03-20",
+      "nights": 3,
+      "phone": "01012345678",
+      "email": "ahmed@example.com",
+      "status": "confirmed"
+    },
+    {
+      "id": "2",
+      "guestName": "Sara nour ",
+      "roomNumber": 202,
+      "roomType": "deluxe",
+      "checkIn": "2026-03-22",
+      "nights": 2,
+      "phone": "01198765432",
+      "email": "sara@example.com",
+      "status": "checked-in"
+    },
+    {
+      "id": "3",
+      "guestName": "Omar Hassan",
+      "roomNumber": 303,
+      "roomType": "suite",
+      "checkIn": "2026-03-18",
+      "nights": 5,
+      "phone": "01234567890",
+      "email": "omar@example.com",
+      "status": "checked-out"
+    },
+    {
+      "id": "4",
+      "guestName": "Mona Khaled",
+      "roomNumber": 104,
+      "roomType": "standard",
+      "checkIn": "2026-03-25",
+      "nights": 1,
+      "phone": "01011112222",
+      "email": "mona@example.com",
+      "status": "confirmed"
+    },
+    {
+      "guestName": "nour",
+      "email": "na3547697@gmail.com",
+      "phone": "01555802498",
+      "roomNumber": 5,
+      "roomType": "standard",
+      "checkIn": "2026-04-02",
+      "nights": 3,
+      "id": "_CEVTIVoKxQ"
+    },
+    {
+      "guestName": "nour",
+      "email": "na3547697@gmail.com",
+      "phone": "01555802498",
+      "roomNumber": 55,
+      "roomType": "standard",
+      "checkIn": "2026-04-02",
+      "nights": 3,
+      "id": "afb84odCb5M"
+    },
+    {
+      "guestName": "ahmed",
+      "email": "na3547697@gmail.com",
+      "phone": "01555802498",
+      "roomNumber": 5,
+      "roomType": "standard",
+      "checkIn": "2026-04-02",
+      "nights": 5,
+      "id": "lQ4rdTJMekQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

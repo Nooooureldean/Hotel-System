@@ -1,0 +1,10 @@
+/* Green border for valid, red for invalid */
+input.ng-valid.ng-touched,
+select.ng-valid.ng-touched {
+  border: 2px solid #28a745;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 2px solid #dc3545;
+}

@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <h2>Bookings List</h2>
+
+  <!-- عرض العدد -->
+  <h5>Total Bookings: {{ bookingCount$ | async }}</h5>
+
+  <!-- رسالة لو مفيش bookings -->
+  <div *ngIf="(bookingCount$ | async) === 0" class="text-muted">
+    No bookings yet
+  </div>
+
+  <div class="row">
+    <div class="col-md-4" *ngFor="let b of bookingslist">
+      <app-booking-card 
+        [bookingCard]="b"
+       >
+      </app-booking-card>
+    </div>
+  </div>
+</div>
